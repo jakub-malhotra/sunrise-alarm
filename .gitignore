@@ -1,0 +1,4 @@
+# This is the git ignore file for the sunrise alarm project
+.venv/
+__pycache__/
+config.json
