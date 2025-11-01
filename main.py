@@ -25,15 +25,21 @@ async def main():
     await smart_bulb.update()
     print(f"Connected to bulb '{smart_bulb.alias}' at {BULB_IP_ADDRESS}")
 
-    # Turn the bulb on, wait briefly, then turn it off.
-    print("Turning bulb ON")
-    await smart_bulb.turn_on()
-    await asyncio.sleep(3)
+    print("\nEnter 0 to turn the light off")
+    print("Enter 1 to turn the light on")
+    print("Enter -1 to exit\n")
+    while True:
+        user_input = int(input("What would you like to do?: "))
+        if user_input == 0:
+            print("Turning bulb OFF\n")
+            await smart_bulb.turn_off()
 
-    print("Turning bulb OFF")
-    await smart_bulb.turn_off()
+        elif user_input == 1:
+            print("Turning bulb ON\n")
+            await smart_bulb.turn_on()
 
-    print("Blink test completed successfully.")
+        else:
+            break
 
 
 if __name__ == "__main__":
